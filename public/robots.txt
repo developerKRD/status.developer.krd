@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://status.developer.krd/sitemap.xml
+
+# developer.krd Status Page
+# https://status.developer.krd

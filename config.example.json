@@ -1,0 +1,39 @@
+{
+  "site": {
+    "name": "developer.krd Status",
+    "description": "Real-time status monitoring for all developer.krd services",
+    "url": "https://status.developer.krd",
+    "logo": "/logo.png",
+    "favicon": "/favicon.ico",
+    "brand_color": "#6C63FF",
+    "brand_color_dark": "#4A45B0"
+  },
+  "settings": {
+    "check_interval_minutes": 5,
+    "history_days": 90,
+    "timeout_seconds": 10,
+    "retry_count": 2,
+    "timezone": "Asia/Baghdad"
+  },
+  "services": [
+    {
+      "name": "Main Website",
+      "url": "https://example.com",
+      "description": "Main website",
+      "category": "Websites",
+      "expected_status": 200
+    },
+    {
+      "name": "API",
+      "url": "https://api.example.com",
+      "description": "REST API",
+      "category": "Services",
+      "expected_status": 200
+    }
+  ],
+  "notifications": {
+    "enabled": false,
+    "webhook_url": "",
+    "email": ""
+  }
+}

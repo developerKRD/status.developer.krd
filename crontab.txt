@@ -1,0 +1,5 @@
+# Crontab entry for status checks
+# Run every 10 minutes to check all services
+# Add this to your crontab with: crontab -e
+
+*/10 * * * * cd /var/www/status.developer.krd && /usr/bin/node checker.js >> /var/www/status.developer.krd/data/checker.log 2>&1

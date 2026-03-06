@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Database & runtime data
+data/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Config with secrets (use config.example.json as template)
+config.json
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# PM2
+ecosystem.config.js

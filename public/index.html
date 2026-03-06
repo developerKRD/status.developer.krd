@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>developer.krd Status — Real-Time Service Monitoring &amp; Uptime</title>
+  <meta name="description" content="Live status page for developer.krd services. Monitor real-time uptime, response times, and 90-day incident history for all developer.krd websites and APIs.">
+  <meta name="keywords" content="developer.krd, status page, uptime monitoring, service status, Kurdistan developers, developer platform, API status, system status">
+  <meta name="author" content="developer.krd">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://status.developer.krd/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="developer.krd Status">
+  <meta property="og:title" content="developer.krd Status — Real-Time Service Monitoring">
+  <meta property="og:description" content="Live status page for developer.krd services. Monitor real-time uptime, response times, and 90-day incident history.">
+  <meta property="og:url" content="https://status.developer.krd/">
+  <meta property="og:image" content="https://status.developer.krd/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="developer.krd Status Page — All Systems Operational">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="developer.krd Status — Real-Time Service Monitoring">
+  <meta name="twitter:description" content="Live uptime monitoring and 90-day incident history for all developer.krd services.">
+  <meta name="twitter:image" content="https://status.developer.krd/og-image.png">
+  <meta name="twitter:image:alt" content="developer.krd Status Page">
+
+  <!-- Theme & Icons -->
+  <meta name="theme-color" content="#7C6AFF">
+  <meta name="msapplication-TileColor" content="#7C6AFF">
+  <meta name="apple-mobile-web-app-title" content="developer.krd Status">
+  <meta name="application-name" content="developer.krd Status">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Structured Data: JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "developer.krd Status",
+    "url": "https://status.developer.krd/",
+    "description": "Real-time status monitoring for all developer.krd services with 90-day uptime history.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "developer.krd",
+      "url": "https://developer.krd",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://status.developer.krd/logo.png"
+      }
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://status.developer.krd/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "developer.krd Status Monitor",
+    "url": "https://status.developer.krd/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "description": "Live status monitoring dashboard for developer.krd services. Track uptime, response times and incidents across all services.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "developer.krd",
+      "url": "https://developer.krd"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7C6AFF;
+      --primary-rgb: 124, 106, 255;
+      --primary-dark: #5B4CC4;
+      --primary-light: #A79BFF;
+      --accent: #00D4AA;
+      --accent-rgb: 0, 212, 170;
+
+      --up: #22C55E;
+      --up-rgb: 34, 197, 94;
+      --degraded: #FBBF24;
+      --degraded-rgb: 251, 191, 36;
+      --down: #F43F5E;
+      --down-rgb: 244, 63, 94;
+      --no-data: #374151;
+
+      --bg-0: #07080F;
+      --bg-1: #0C0E1A;
+      --bg-2: #12152A;
+      --bg-3: #191D38;
+      --bg-glass: rgba(18, 21, 42, 0.6);
+      --bg-glass-strong: rgba(18, 21, 42, 0.85);
+
+      --border: rgba(124, 106, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.04);
+      --border-hover: rgba(124, 106, 255, 0.2);
+      --border-glow: rgba(124, 106, 255, 0.3);
+
+      --text-1: #F4F4F8;
+      --text-2: #A1A1B5;
+      --text-3: #6B6B80;
+
+      --radius: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-0);
+      color: var(--text-1);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══ Animated Grid Background ═══ */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-grid__canvas {
+      width: 100%;
+      height: 100%;
+      opacity: 0.3;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-glow--1 {
+      top: -200px;
+      left: -100px;
+      background: rgba(var(--primary-rgb), 0.08);
+    }
+
+    .bg-glow--2 {
+      bottom: -200px;
+      right: -100px;
+      background: rgba(var(--accent-rgb), 0.05);
+      animation-delay: -10s;
+      animation-direction: reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* ═══ Layout ═══ */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ═══ Reveal Animation ═══ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ═══ Header ═══ */
+    .header {
+      padding: 56px 0 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .header__brand:hover { transform: translateY(-2px); }
+
+    .header__logo {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      object-fit: contain;
+      box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.3),
+                  0 0 60px rgba(var(--primary-rgb), 0.1);
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: translateX(-100%) rotate(45deg); }
+      50% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    .header__text {
+      text-align: left;
+    }
+
+    .header__title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--text-1), var(--text-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header__subtitle {
+      font-size: 13px;
+      color: var(--text-3);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* ═══ Overall Status Banner ═══ */
+    .banner {
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      padding: 1px;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.05), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .banner--operational {
+      background: linear-gradient(135deg, rgba(var(--up-rgb), 0.06) 0%, rgba(var(--up-rgb), 0.01) 100%);
+      border-color: rgba(var(--up-rgb), 0.15);
+    }
+
+    .banner--degraded {
+      background: linear-gradient(135deg, rgba(var(--degraded-rgb), 0.06) 0%, rgba(var(--degraded-rgb), 0.01) 100%);
+      border-color: rgba(var(--degraded-rgb), 0.15);
+    }
+
+    .banner--partial_outage, .banner--major_outage {
+      background: linear-gradient(135deg, rgba(var(--down-rgb), 0.06) 0%, rgba(var(--down-rgb), 0.01) 100%);
+      border-color: rgba(var(--down-rgb), 0.15);
+    }
+
+    .banner__icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .banner__icon-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      animation: pulse-ring 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    .banner--operational .banner__icon-wrap {
+      background: rgba(var(--up-rgb), 0.12);
+    }
+    .banner--operational .banner__icon-wrap::after {
+      border: 2px solid rgba(var(--up-rgb), 0.3);
+    }
+    .banner--operational .banner__icon { color: var(--up); }
+
+    .banner--degraded .banner__icon-wrap {
+      background: rgba(var(--degraded-rgb), 0.12);
+    }
+    .banner--degraded .banner__icon-wrap::after {
+      border: 2px solid rgba(var(--degraded-rgb), 0.3);
+    }
+    .banner--degraded .banner__icon { color: var(--degraded); }
+
+    .banner--partial_outage .banner__icon-wrap,
+    .banner--major_outage .banner__icon-wrap {
+      background: rgba(var(--down-rgb), 0.12);
+    }
+    .banner--partial_outage .banner__icon-wrap::after,
+    .banner--major_outage .banner__icon-wrap::after {
+      border: 2px solid rgba(var(--down-rgb), 0.3);
+    }
+    .banner--partial_outage .banner__icon,
+    .banner--major_outage .banner__icon { color: var(--down); }
+
+    .banner__icon {
+      font-size: 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .banner__title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .banner__sub {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    /* ═══ Stats Overview ═══ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 20px rgba(var(--primary-rgb), 0.05);
+    }
+
+    .stat-card:hover::before { opacity: 1; }
+
+    .stat-card__value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, var(--text-1), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-card__label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+    }
+
+    /* ═══ Category ═══ */
+    .category {
+      margin-bottom: 32px;
+    }
+
+    .category__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+
+    .category__dot {
+      width: 6px;
+      height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.4);
+    }
+
+    .category__title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+    }
+
+    /* ═══ Service Card ═══ */
+    .svc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .svc {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svc::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      transition: all 0.3s;
+      opacity: 0;
+    }
+
+    .svc:hover {
+      transform: translateX(4px);
+      border-color: var(--border-hover);
+      background: rgba(18, 21, 42, 0.8);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2), 0 0 16px rgba(var(--primary-rgb), 0.04);
+    }
+
+    .svc:hover::before { opacity: 1; }
+
+    .svc--up::before { background: var(--up); }
+    .svc--degraded::before { background: var(--degraded); }
+    .svc--down::before { background: var(--down); }
+
+    .svc__indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .svc__indicator::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      animation: svc-pulse 2s ease-in-out infinite;
+    }
+
+    .svc__indicator--up {
+      background: var(--up);
+      box-shadow: 0 0 10px rgba(var(--up-rgb), 0.5);
+    }
+    .svc__indicator--up::after { border: 1.5px solid rgba(var(--up-rgb), 0.3); }
+
+    .svc__indicator--degraded {
+      background: var(--degraded);
+      box-shadow: 0 0 10px rgba(var(--degraded-rgb), 0.5);
+    }
+    .svc__indicator--degraded::after { border: 1.5px solid rgba(var(--degraded-rgb), 0.3); }
+
+    .svc__indicator--down {
+      background: var(--down);
+      box-shadow: 0 0 10px rgba(var(--down-rgb), 0.5);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    .svc__indicator--down::after { border: 1.5px solid rgba(var(--down-rgb), 0.3); }
+
+    @keyframes svc-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.4); opacity: 0; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .svc__info { flex: 1; min-width: 0; }
+
+    .svc__name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    .svc__desc {
+      font-size: 12px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+
+    .svc__sparkline {
+      width: 80px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .svc__sparkline svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .svc__meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .svc__rt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    .svc__badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .svc__badge--up {
+      background: rgba(var(--up-rgb), 0.1);
+      color: var(--up);
+      border: 1px solid rgba(var(--up-rgb), 0.15);
+    }
+
+    .svc__badge--degraded {
+      background: rgba(var(--degraded-rgb), 0.1);
+      color: var(--degraded);
+      border: 1px solid rgba(var(--degraded-rgb), 0.15);
+    }
+
+    .svc__badge--down {
+      background: rgba(var(--down-rgb), 0.1);
+      color: var(--down);
+      border: 1px solid rgba(var(--down-rgb), 0.15);
+    }
+
+    /* ═══ Uptime Section ═══ */
+    .uptime-section {
+      margin-top: 48px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-head__line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-hover), transparent);
+    }
+
+    .section-head__title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-3);
+      white-space: nowrap;
+    }
+
+    .section-head__line--r {
+      background: linear-gradient(90deg, transparent, var(--border-hover));
+    }
+
+    .uptime-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .uptime-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+
+    .uptime-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .uptime-card__name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .uptime-card__pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .uptime-card__pct--good { color: var(--up); }
+    .uptime-card__pct--warn { color: var(--degraded); }
+    .uptime-card__pct--bad { color: var(--down); }
+
+    /* 90-day bar */
+    .bar-90 {
+      display: flex;
+      gap: 2px;
+      height: 36px;
+      align-items: stretch;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .bar-90__day {
+      flex: 1;
+      min-width: 2px;
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .bar-90__day:hover {
+      transform: scaleY(1.4) scaleX(1.8);
+      z-index: 5;
+      border-radius: 3px;
+    }
+
+    .bar-90__day--up { background: var(--up); opacity: 0.85; }
+    .bar-90__day--up:hover { opacity: 1; box-shadow: 0 0 12px rgba(var(--up-rgb), 0.5); }
+    .bar-90__day--degraded { background: var(--degraded); opacity: 0.85; }
+    .bar-90__day--degraded:hover { opacity: 1; box-shadow: 0 0 12px rgba(var(--degraded-rgb), 0.5); }
+    .bar-90__day--down { background: var(--down); opacity: 0.85; }
+    .bar-90__day--down:hover { opacity: 1; box-shadow: 0 0 12px rgba(var(--down-rgb), 0.5); }
+    .bar-90__day--no-data { background: var(--no-data); opacity: 0.15; }
+
+    .bar-90__labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+
+    /* Uptime pills */
+    .uptime-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .uptime-pill {
+      background: var(--bg-2);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .uptime-pill:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .uptime-pill__label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    .uptime-pill__val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* ═══ Tooltip ═══ */
+    .tip {
+      position: fixed;
+      z-index: 1000;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 240px;
+    }
+
+    .tip.show { opacity: 1; transform: translateY(0); }
+
+    .tip__date { font-weight: 700; margin-bottom: 6px; }
+
+    .tip__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-2);
+    }
+
+    .tip__val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    /* ═══ Modal ═══ */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 8, 15, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      background: var(--bg-2);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 36px;
+      transform: translateY(30px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    .overlay.open .modal { transform: translateY(0) scale(1); }
+
+    .modal::-webkit-scrollbar { width: 6px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+
+    .modal__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .modal__svc-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .modal__close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.2s;
+    }
+
+    .modal__close:hover {
+      background: var(--bg-3);
+      border-color: var(--border-hover);
+      transform: rotate(90deg);
+    }
+
+    .modal__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .modal__stat {
+      background: var(--bg-1);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal__stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal__stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* ═══ Loading ═══ */
+    .loading {
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    .loading__orb {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      animation: orb-pulse 1.5s ease-in-out infinite;
+      position: relative;
+    }
+
+    .loading__orb::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--primary-rgb), 0.2);
+      animation: svc-pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes orb-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3); }
+      50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.5); }
+    }
+
+    .loading__text {
+      font-size: 14px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+
+    /* ═══ Footer ═══ */
+    .footer {
+      text-align: center;
+      padding: 48px 0;
+      margin-top: 56px;
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+
+    .footer__text {
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .footer__link {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .footer__link:hover { color: var(--primary); }
+
+    .footer__check {
+      margin-top: 8px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-3);
+    }
+
+    /* ═══ Responsive ═══ */
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .uptime-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .header { padding: 36px 0 28px; }
+      .banner { padding: 24px 20px; }
+      .banner__title { font-size: 20px; }
+      .svc { padding: 16px; flex-wrap: wrap; gap: 12px; }
+      .svc__sparkline { display: none; }
+      .svc__meta { width: 100%; justify-content: flex-end; }
+      .bar-90 { height: 28px; }
+      .uptime-card { padding: 18px; }
+      .stat-card { padding: 14px; }
+      .stat-card__value { font-size: 22px; }
+      .modal { padding: 24px; }
+      .modal__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-grid">
+    <canvas class="bg-grid__canvas" id="gridCanvas"></canvas>
+  </div>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+
+  <div class="container">
+    <header class="header reveal">
+      <a href="https://developer.krd" class="header__brand" target="_blank" rel="noopener">
+        <!-- <div class="header__logo">D</div> -->
+        <img src="/logo.png" alt="Developer.KRD" class="header__logo">
+        <div class="header__text">
+          <div class="header__title">developer.krd</div>
+          <div class="header__subtitle">System Status</div>
+        </div>
+      </a>
+    </header>
+
+    <main id="app">
+      <div class="loading">
+        <div class="loading__orb"></div>
+        <div class="loading__text">Fetching status data...</div>
+      </div>
+    </main>
+
+    <footer class="footer reveal">
+      <div class="footer__text">Powered by <a href="https://developer.krd" class="footer__link" target="_blank" rel="noopener">developer.krd</a></div>
+      <div class="footer__check" id="last-check"></div>
+    </footer>
+  </div>
+
+  <!-- Tooltip -->
+  <div class="tip" id="tip"></div>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal">
+      <div class="modal__top">
+        <div class="modal__svc-name" id="m-title"></div>
+        <button class="modal__close" id="m-close">&times;</button>
+      </div>
+      <div id="m-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // ═══ Animated Grid Background ═══
+    (function initGrid() {
+      const canvas = document.getElementById('gridCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, cols, rows;
+      const cellSize = 50;
+      let mouse = { x: -1000, y: -1000 };
+      let particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        cols = Math.ceil(w / cellSize);
+        rows = Math.ceil(h / cellSize);
+      }
+
+      // Floating particles
+      for (let i = 0; i < 30; i++) {
+        particles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 2 + 1,
+          a: Math.random() * 0.3 + 0.1,
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Grid dots
+        for (let i = 0; i <= cols; i++) {
+          for (let j = 0; j <= rows; j++) {
+            const x = i * cellSize;
+            const y = j * cellSize;
+            const dx = mouse.x - x;
+            const dy = mouse.y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const maxDist = 200;
+            let alpha = 0.06;
+            let size = 1;
+
+            if (dist < maxDist) {
+              const t = 1 - dist / maxDist;
+              alpha = 0.06 + t * 0.25;
+              size = 1 + t * 1.5;
+            }
+
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(124, 106, 255, ${alpha})`;
+            ctx.fill();
+          }
+        }
+
+        // Particles
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(124, 106, 255, ${p.a})`;
+          ctx.fill();
+        }
+
+        // Lines between close particles
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(124, 106, 255, ${0.06 * (1 - dist / 150)})`;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      document.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      document.addEventListener('mouseleave', () => {
+        mouse.x = -1000;
+        mouse.y = -1000;
+      });
+
+      resize();
+      draw();
+    })();
+
+    // ═══ Scroll Reveal ═══
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+    observeReveals();
+
+    // ═══ Data State ═══
+    let statusData = null;
+    let historyData = null;
+    let uptimeData = null;
+
+    const app = document.getElementById('app');
+    const tip = document.getElementById('tip');
+    const overlay = document.getElementById('overlay');
+
+    // ═══ Helpers ═══
+    function esc(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function escJs(s) {
+      return s.replace(/'/g, "\\'").replace(/"/g, '\\"');
+    }
+
+    function fmtDate(d) {
+      return new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function fmtFullDate(d) {
+      return new Date(d + 'T00:00:00').toLocaleDateString('en-US', {
+        weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+      });
+    }
+
+    function timeAgo(d) {
+      if (!d) return 'Never';
+      const s = Math.floor((Date.now() - new Date(d + 'Z')) / 1000);
+      if (s < 60) return 'just now';
+      if (s < 3600) return Math.floor(s / 60) + 'm ago';
+      if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+      return Math.floor(s / 86400) + 'd ago';
+    }
+
+    function uptimeClass(v) {
+      if (v === null) return '';
+      if (v >= 99.5) return 'good';
+      if (v >= 95) return 'warn';
+      return 'bad';
+    }
+
+    function statusLabel(s) {
+      return { up: 'Operational', degraded: 'Degraded', down: 'Down' }[s] || 'Unknown';
+    }
+
+    function overallInfo(s) {
+      const m = {
+        operational: { icon: '✓', title: 'All Systems Operational', sub: 'Everything is running smoothly' },
+        degraded: { icon: '⚠', title: 'Degraded Performance', sub: 'Some services have slower response times' },
+        partial_outage: { icon: '!', title: 'Partial Outage', sub: 'Some services are currently unavailable' },
+        major_outage: { icon: '✗', title: 'Major Outage', sub: 'Multiple services are down' },
+      };
+      return m[s] || m.operational;
+    }
+
+    // ═══ Sparkline Generator ═══
+    function sparklineSVG(serviceName) {
+      if (!historyData || !historyData.history || !historyData.history[serviceName]) return '';
+      const days = historyData.history[serviceName].slice(-14); // last 14 days
+      if (days.length < 2) return '';
+
+      const rts = days.map((d) => d.avg_response_time || 0);
+      const max = Math.max(...rts, 1);
+      const h = 28;
+      const w = 80;
+      const step = w / (rts.length - 1);
+
+      let path = '';
+      rts.forEach((v, i) => {
+        const x = i * step;
+        const y = h - (v / max) * (h - 4) - 2;
+        path += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+      });
+
+      // Area fill
+      const area = path + `L${w},${h}L0,${h}Z`;
+
+      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+        <defs><linearGradient id="sg-${serviceName.replace(/\s/g, '')}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(124,106,255,0.3)"/>
+          <stop offset="100%" stop-color="rgba(124,106,255,0)"/>
+        </linearGradient></defs>
+        <path d="${area}" fill="url(#sg-${serviceName.replace(/\s/g, '')})" />
+        <path d="${path}" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    // ═══ Build 90-day bars ═══
+    function bars90(days, total) {
+      const map = {};
+      for (const d of days) map[d.date] = d;
+
+      let html = '';
+      const today = new Date();
+      for (let i = total - 1; i >= 0; i--) {
+        const dt = new Date(today);
+        dt.setDate(dt.getDate() - i);
+        const ds = dt.toISOString().split('T')[0];
+        const d = map[ds];
+        if (d) {
+          html += `<div class="bar-90__day bar-90__day--${d.status}"
+            data-d="${ds}" data-u="${d.uptime}" data-c="${d.total_checks}" data-r="${d.avg_response_time||'—'}"
+            onmouseenter="showTip(event,this)" onmouseleave="hideTip()"></div>`;
+        } else {
+          html += `<div class="bar-90__day bar-90__day--no-data"
+            data-d="${ds}" onmouseenter="showTip(event,this)" onmouseleave="hideTip()"></div>`;
+        }
+      }
+      return html;
+    }
+
+    // ═══ Animated counter ═══
+    function animateCounters() {
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const decimals = el.dataset.decimals ? parseInt(el.dataset.decimals) : 0;
+        const duration = 1200;
+        const start = performance.now();
+        const from = 0;
+
+        function tick(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const ease = 1 - Math.pow(1 - progress, 3);
+          const current = from + (target - from) * ease;
+          el.textContent = current.toFixed(decimals) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // ═══ Tooltip ═══
+    function showTip(e, el) {
+      const d = el.dataset;
+      let html = `<div class="tip__date">${fmtFullDate(d.d)}</div>`;
+      if (d.u) {
+        html += `<div class="tip__row"><span>Uptime</span><span class="tip__val">${d.u}%</span></div>`;
+        html += `<div class="tip__row"><span>Checks</span><span class="tip__val">${d.c}</span></div>`;
+        html += `<div class="tip__row"><span>Avg RT</span><span class="tip__val">${d.r}ms</span></div>`;
+      } else {
+        html += `<div style="color:var(--text-3)">No data</div>`;
+      }
+      tip.innerHTML = html;
+      tip.classList.add('show');
+      posTip(e);
+    }
+
+    function posTip(e) {
+      let x = e.clientX + 14;
+      let y = e.clientY - 12;
+      if (x + 240 > window.innerWidth) x = e.clientX - 250;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+
+    function hideTip() {
+      tip.classList.remove('show');
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      if (tip.classList.contains('show')) posTip(e);
+    });
+
+    // ═══ Modal ═══
+    function openModal(name) {
+      document.getElementById('m-title').textContent = name;
+      let svc = null;
+      if (statusData && statusData.categories) {
+        for (const svcs of Object.values(statusData.categories)) {
+          const f = svcs.find((s) => s.name === name);
+          if (f) { svc = f; break; }
+        }
+      }
+
+      let html = '<div class="modal__grid">';
+      if (svc) {
+        const statusColor = svc.status === 'up' ? 'var(--up)' : svc.status === 'degraded' ? 'var(--degraded)' : 'var(--down)';
+        html += `
+          <div class="modal__stat"><div class="modal__stat-label">Status</div><div class="modal__stat-val" style="color:${statusColor}">${statusLabel(svc.status)}</div></div>
+          <div class="modal__stat"><div class="modal__stat-label">Response</div><div class="modal__stat-val">${svc.response_time||'—'}ms</div></div>`;
+      }
+      if (uptimeData && uptimeData[name]) {
+        const u = uptimeData[name];
+        html += `
+          <div class="modal__stat"><div class="modal__stat-label">24h Uptime</div><div class="modal__stat-val uptime-card__pct--${uptimeClass(u['24h'])}">${u['24h']!==null?u['24h'].toFixed(2)+'%':'N/A'}</div></div>
+          <div class="modal__stat"><div class="modal__stat-label">30d Uptime</div><div class="modal__stat-val uptime-card__pct--${uptimeClass(u['30d'])}">${u['30d']!==null?u['30d'].toFixed(2)+'%':'N/A'}</div></div>`;
+      }
+      html += '</div>';
+
+      if (historyData && historyData.history && historyData.history[name]) {
+        const days = historyData.history[name];
+        html += `
+          <div style="margin-top:4px">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:12px">90-Day History</div>
+            <div class="bar-90">${bars90(days, historyData.days)}</div>
+            <div class="bar-90__labels"><span>${historyData.days} days ago</span><span>Today</span></div>
+          </div>`;
+      }
+
+      document.getElementById('m-body').innerHTML = html;
+      overlay.classList.add('open');
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+    }
+
+    document.getElementById('m-close').addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // ═══ Fetch & Render ═══
+    async function load() {
+      try {
+        const [sRes, hRes, uRes] = await Promise.all([
+          fetch('/api/status'),
+          fetch('/api/history'),
+          fetch('/api/uptime'),
+        ]);
+        statusData = await sRes.json();
+        historyData = await hRes.json();
+        uptimeData = await uRes.json();
+        render();
+      } catch {
+        app.innerHTML = `
+          <div class="loading" style="padding:60px 0">
+            <div style="font-size:48px;margin-bottom:16px;opacity:0.4">⚡</div>
+            <div class="loading__text">Couldn't load status data.<br>
+            <span style="font-size:12px;color:var(--text-3)">Run <code style="font-family:'JetBrains Mono',monospace;background:var(--bg-2);padding:2px 8px;border-radius:4px;font-size:11px">npm run check</code> then refresh.</span></div>
+          </div>`;
+      }
+    }
+
+    function render() {
+      if (!statusData) return;
+      const info = overallInfo(statusData.overall);
+      let html = '';
+
+      // Banner
+      html += `
+        <div class="banner banner--${statusData.overall} reveal">
+          <div class="banner__icon-wrap">
+            <div class="banner__icon">${info.icon}</div>
+          </div>
+          <div class="banner__title">${info.title}</div>
+          <div class="banner__sub">${info.sub}</div>
+        </div>`;
+
+      // Stats Overview
+      const cats = statusData.categories || {};
+      let totalSvc = 0, upSvc = 0, downSvc = 0, avgRt = 0, rtCount = 0;
+      for (const svcs of Object.values(cats)) {
+        for (const s of svcs) {
+          totalSvc++;
+          if (s.status === 'up') upSvc++;
+          if (s.status === 'down') downSvc++;
+          if (s.response_time) { avgRt += s.response_time; rtCount++; }
+        }
+      }
+      const avgRtVal = rtCount > 0 ? Math.round(avgRt / rtCount) : 0;
+
+      // Get best 90d uptime
+      let best90 = null;
+      if (uptimeData) {
+        for (const u of Object.values(uptimeData)) {
+          if (u['90d'] !== null) {
+            if (best90 === null || u['90d'] < best90) best90 = u['90d'];
+          }
+        }
+      }
+
+      html += `
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-card__value" data-count="${totalSvc}">${totalSvc}</div>
+            <div class="stat-card__label">Services</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" style="color:var(--up)" data-count="${upSvc}">${upSvc}</div>
+            <div class="stat-card__label">Online</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" data-count="${avgRtVal}" data-suffix="ms">${avgRtVal}ms</div>
+            <div class="stat-card__label">Avg Response</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value uptime-card__pct--${uptimeClass(best90)}" data-count="${best90||0}" data-suffix="%" data-decimals="1">${best90 !== null ? best90.toFixed(1)+'%' : 'N/A'}</div>
+            <div class="stat-card__label">Uptime (90d)</div>
+          </div>
+        </div>`;
+
+      // Services
+      for (const [catName, services] of Object.entries(cats)) {
+        html += `
+          <div class="category reveal">
+            <div class="category__head">
+              <div class="category__dot"></div>
+              <div class="category__title">${esc(catName)}</div>
+            </div>
+            <div class="svc-list">`;
+
+        for (const svc of services) {
+          html += `
+            <div class="svc svc--${svc.status}" onclick="openModal('${escJs(svc.name)}')">
+              <div class="svc__indicator svc__indicator--${svc.status}"></div>
+              <div class="svc__info">
+                <div class="svc__name">${esc(svc.name)}</div>
+                <div class="svc__desc">${esc(svc.description)}</div>
+              </div>
+              <div class="svc__sparkline">${sparklineSVG(svc.name)}</div>
+              <div class="svc__meta">
+                ${svc.response_time ? `<div class="svc__rt">${svc.response_time}ms</div>` : ''}
+                <div class="svc__badge svc__badge--${svc.status}">${statusLabel(svc.status)}</div>
+              </div>
+            </div>`;
+        }
+
+        html += `</div></div>`;
+      }
+
+      // Uptime 90-day
+      if (historyData && historyData.history) {
+        html += `
+          <div class="uptime-section reveal">
+            <div class="section-head">
+              <div class="section-head__line"></div>
+              <div class="section-head__title">Uptime — Past ${historyData.days} Days</div>
+              <div class="section-head__line section-head__line--r"></div>
+            </div>`;
+
+        for (const [name, days] of Object.entries(historyData.history)) {
+          const u90 = uptimeData && uptimeData[name] ? uptimeData[name]['90d'] : null;
+          const pctStr = u90 !== null ? u90.toFixed(2) + '%' : 'N/A';
+
+          html += `
+            <div class="uptime-card reveal">
+              <div class="uptime-card__head">
+                <div class="uptime-card__name">${esc(name)}</div>
+                <div class="uptime-card__pct uptime-card__pct--${uptimeClass(u90)}">${pctStr}</div>
+              </div>
+              <div class="bar-90">${bars90(days, historyData.days)}</div>
+              <div class="bar-90__labels"><span>${historyData.days} days ago</span><span>Today</span></div>`;
+
+          if (uptimeData && uptimeData[name]) {
+            const u = uptimeData[name];
+            html += `<div class="uptime-pills">`;
+            for (const p of ['24h', '7d', '30d', '90d']) {
+              const v = u[p];
+              html += `
+                <div class="uptime-pill">
+                  <div class="uptime-pill__label">${p}</div>
+                  <div class="uptime-pill__val uptime-card__pct--${uptimeClass(v)}">${v !== null ? v.toFixed(2) + '%' : 'N/A'}</div>
+                </div>`;
+            }
+            html += `</div>`;
+          }
+
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+      }
+
+      app.innerHTML = html;
+
+      // Re-observe reveals
+      observeReveals();
+
+      // Counters
+      setTimeout(animateCounters, 200);
+
+      // Last check
+      const lc = document.getElementById('last-check');
+      if (lc && statusData.last_updated) {
+        lc.textContent = 'Last checked ' + timeAgo(statusData.last_updated);
+      }
+    }
+
+    // ═══ Init ═══
+    load();
+    setInterval(load, 60000);
+  </script>
+</body>
+</html>
